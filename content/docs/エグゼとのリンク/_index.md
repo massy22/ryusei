@@ -12,8 +12,8 @@ weight: 60
 
 > [!NOTE]
 > **パーフェクトコレクション版をお使いの方へ**  
-> パーフェクトコレクションでは、GBAカートリッジ（ロックマンエグゼ）をDS本体に挿入しなくても、ダブルスロット連動要素がゲーム内機能として再現されています。  
-> 詳しくは [パーフェクトコレクションまとめサイト](https://chipcom.org/ryusei-perfect-collection/game-specs/) をご覧ください。
+> パーフェクトコレクションでは、GBAカートリッジ（ロックマンエグゼ）をDS本体に挿入しなくても、メニュー設定でコラボイベントをオンにすることでダブルスロット連動要素がゲーム内機能として再現されます（ロックマン.EXEの顔アイコンも新規描き下ろし）。  
+> 詳しくは [パーフェクトコレクション公式TIPS](https://chipcom.org/ryusei-perfect-collection/tips/)・[収録内容・ゲーム仕様](https://chipcom.org/ryusei-perfect-collection/game-specs/) をご覧ください。
 
 以下はニンテンドーDS版のエグゼとのリンク情報です。
 

@@ -1,5 +1,6 @@
 ---
 title: "Wi-Fi"
+seoTitle: "【流星のロックマン1】Wi-Fi通信・オンライン対戦・トレード仕様解説｜CHIPCOM"
 description: "『流星のロックマン』のWi-Fi通信機能（対戦・ブラザーバンド等）と注意点まとめ。パーフェクトコレクション版のオンライン対戦・トレード対応情報も掲載。"
 date: 2025-09-30T02:27:32Z
 lastmod: 2025-09-30T02:27:32Z
@@ -7,7 +8,6 @@ slug: Wi-Fi
 draft: false
 weight: 80
 ---
-
 # Wi-Fi
 
 > [!NOTE]

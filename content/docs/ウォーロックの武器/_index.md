@@ -6,6 +6,7 @@ date: 2025-09-30T02:27:32Z
 lastmod: 2025-09-30T02:27:32Z
 slug: ウォーロックの武器
 draft: false
+tableTools: "checklist"
 weight: 160
 ---
 # ウォーロックの武器

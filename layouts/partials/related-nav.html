@@ -1,24 +1,80 @@
 {{- if and (or .IsSection .IsPage) (not .IsHome) }}
 {{- $current := .RelPermalink -}}
+{{- $fp := "" -}}
+{{- with .File -}}
+  {{- $fp = replace .Path "\\" "/" -}}
+{{- end -}}
+
 {{- $items := slice
   (dict "path" "/docs/ストーリー攻略" "desc" "第1話〜第8話（シナリオクリア後）までの攻略チャート")
+  (dict "path" "/docs/マップ" "desc" "全7地域のエリア別出現ボス・ウイルス・アイテム・依頼の逆引きまとめ")
   (dict "path" "/docs/ライブラリ" "desc" "スタンダード・メガ・ギガ全バトルカードの入手先・攻撃力一覧")
   (dict "path" "/docs/ウイルス" "desc" "全ウイルスの出現エリア・入手カード一覧")
   (dict "path" "/docs/ボスキャラ" "desc" "FM星人・サテライト管理者の出現場所・EX/SP攻略")
   (dict "path" "/docs/あんごうメール" "desc" "暗号一覧と送り方、報酬カード・アイテムまとめ")
   (dict "path" "/docs/FAQ～よくある質問" "desc" "攻略上詰まりやすいポイントやクリア後要素のFAQ")
 -}}
+
+{{- if findRE "^docs/(ストーリー攻略|マップ|FAQ|流星のロックマン概要|バージョンの選び方)" $fp -}}
+  {{- $items = slice
+    (dict "path" "/docs/マップ" "desc" "全7地域のエリア別出現ボス・ウイルス・アイテム・依頼の逆引きまとめ")
+    (dict "path" "/docs/ストーリー攻略" "desc" "第1話〜第8話（シナリオクリア後）までの攻略チャート")
+    (dict "path" "/docs/ボスキャラ" "desc" "FM星人・サテライト管理者の出現場所・EX/SP攻略")
+    (dict "path" "/docs/FAQ～よくある質問" "desc" "攻略上詰まりやすいポイントやクリア後要素のFAQ")
+    (dict "path" "/docs/HPメモリ" "desc" "電波世界・ショップ・イベントで回収できるHPメモリ一覧")
+    (dict "path" "/docs/トランサーイベント" "desc" "全54件のサブイベント・依頼人の場所と解決法・報酬")
+    (dict "path" "/docs/バージョンの選び方" "desc" "ペガサス・レオ・ドラゴンの違いとおすすめ選び方")
+    (dict "path" "/docs/称号" "desc" "タイトル画面の全6種類の称号・真のエンディング条件")
+  -}}
+{{- else if findRE "^docs/(ライブラリ|ウイルス|ショップ|あんごうメール|カードトレーダー|ボスキャラ)" $fp -}}
+  {{- $items = slice
+    (dict "path" "/docs/ライブラリ" "desc" "スタンダード・メガ・ギガ全バトルカードの入手先・攻撃力一覧")
+    (dict "path" "/docs/ウイルス" "desc" "全ウイルスの出現エリア・入手カード一覧")
+    (dict "path" "/docs/ボスキャラ" "desc" "FM星人・サテライト管理者の出現場所・EX/SP攻略")
+    (dict "path" "/docs/あんごうメール" "desc" "暗号一覧と送り方、報酬カード・アイテムまとめ")
+    (dict "path" "/docs/ショップ" "desc" "各エリアの電波商人・サブカードショップ・BIGWAVE品揃え")
+    (dict "path" "/docs/カードトレーダー" "desc" "トレードマン3/5/SPの設置場所と解放タイミング")
+    (dict "path" "/docs/マップ" "desc" "エリア別の出現ウイルス・ミステリーウェーブ逆引きマップ")
+    (dict "path" "/docs/ストーリー攻略" "desc" "第1話〜第8話（シナリオクリア後）までの攻略チャート")
+  -}}
+{{- else if findRE "^docs/(HPメモリ|ウォーロックの武器|トランサーイベント|ブラザーバンド|称号|エグゼとのリンク|ボクタイとのリンク)" $fp -}}
+  {{- $items = slice
+    (dict "path" "/docs/トランサーイベント" "desc" "全54件のサブイベント・依頼人の場所と解決法・報酬")
+    (dict "path" "/docs/HPメモリ" "desc" "電波世界・ショップ・イベントで回収できるHPメモリ一覧")
+    (dict "path" "/docs/ウォーロックの武器" "desc" "各武器の性能比較（AT/RA/CH）と入手場所一覧")
+    (dict "path" "/docs/称号" "desc" "タイトル画面の全6種類の称号・真のエンディング条件")
+    (dict "path" "/docs/ブラザーバンド" "desc" "ゲーム内ブラザー・リンクアビリティ・パフェコレ仕様")
+    (dict "path" "/docs/マップ" "desc" "全7地域のアイテム・依頼・ショップ逆引きマップ")
+    (dict "path" "/docs/あんごうメール" "desc" "暗号一覧と送り方、報酬カード・アイテムまとめ")
+    (dict "path" "/docs/ボスキャラ" "desc" "FM星人・サテライト管理者の出現場所・EX/SP攻略")
+  -}}
+{{- else if findRE "^docs/(対戦情報まとめ|ベストコンボ考察|Wi-Fi)" $fp -}}
+  {{- $items = slice
+    (dict "path" "/docs/対戦情報まとめ" "desc" "対人戦・フォルダ構築・戦術の基本情報まとめ")
+    (dict "path" "/docs/ベストコンボ考察" "desc" "レジェンドカード化におすすめのベストコンボ考察")
+    (dict "path" "/docs/ライブラリ" "desc" "スタンダード・メガ・ギガ全バトルカードの入手先・攻撃力一覧")
+    (dict "path" "/docs/ウォーロックの武器" "desc" "各武器の性能比較（AT/RA/CH）と入手場所一覧")
+    (dict "path" "/docs/バージョンの選び方" "desc" "ペガサス・レオ・ドラゴンのスターフォース性能比較")
+    (dict "path" "/docs/ブラザーバンド" "desc" "リンクアビリティ・フェイバリットカード仕様まとめ")
+    (dict "path" "/docs/Wi-Fi" "desc" "通信仕様・パフェコレでのオンライン対応情報")
+  -}}
+{{- end -}}
+
 <nav class="related-nav" aria-label="あわせて読みたい">
   <h2 class="related-nav__heading">あわせて読みたい攻略ページ</h2>
   <div class="related-nav__grid">
+    {{- $shown := 0 -}}
     {{- range $items }}
-      {{- $desc := .desc -}}
-      {{- with $.Site.GetPage .path }}
-        {{- if ne .RelPermalink $current }}
-        <a class="related-nav__card" href="{{ .RelPermalink }}">
-          <span class="related-nav__title">{{ .Title }}</span>
-          <span class="related-nav__desc">{{ $desc }}</span>
-        </a>
+      {{- if lt $shown 6 }}
+        {{- $desc := .desc -}}
+        {{- with $.Site.GetPage .path }}
+          {{- if ne .RelPermalink $current }}
+            {{- $shown = add $shown 1 -}}
+            <a class="related-nav__card" href="{{ .RelPermalink }}">
+              <span class="related-nav__title">{{ .Title }}</span>
+              <span class="related-nav__desc">{{ $desc }}</span>
+            </a>
+          {{- end }}
         {{- end }}
       {{- end }}
     {{- end }}
